@@ -1,8 +1,10 @@
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
 Criticality = Literal["low", "medium", "high"]
+
+NonEmptyItem = Annotated[str, Field(min_length=10)]
 
 
 class RiskItem(BaseModel):

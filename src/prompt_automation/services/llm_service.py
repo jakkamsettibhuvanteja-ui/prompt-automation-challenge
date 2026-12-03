@@ -11,13 +11,14 @@ class ModelExecutionError(Exception):
     """Raised when all configured model attempts fail."""
 
 
-def create_model(model_name: str, api_key: str):
+def create_model(model_name: str, api_key: str, timeout: int):
     """Create a Gemini model instance."""
 
     return ChatGoogleGenerativeAI(
         model=model_name,
         google_api_key=api_key,
         max_retries=0,
+        timeout=timeout,
         temperature=0,
     )
 
@@ -63,6 +64,7 @@ def generate_structured_output(
         model = create_model(
             model_name,
             settings.google_api_key,
+            settings.request_timeout,
         )
 
         structured_model = model.with_structured_output(
